@@ -21,6 +21,7 @@ def move_forward(url, speed, duration):
     print(f"Avance pendant {duration:g} seconde(s)...")
     time.sleep(duration)
 
+
 def rotate_90_L(url):
     speed=0.2
     duration=7.0
@@ -37,4 +38,3 @@ def rotate_90_L(url):
     print(response.text)
     print(f"Tourne pendant {duration:g} seconde(s)...")
     time.sleep(duration)
-

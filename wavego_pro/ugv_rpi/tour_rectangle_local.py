@@ -39,7 +39,7 @@ def main():
             print(f"{step_name} pendant {duration:g} seconde(s)")
             base.base_speed_ctrl(left_speed, right_speed)
             time.sleep(duration)
-            
+
     finally:
         base.base_speed_ctrl(0, 0)
         time.sleep(0.1)
