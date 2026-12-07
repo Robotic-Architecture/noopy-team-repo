@@ -1,48 +1,14 @@
-import argparse
-import json
-import time
+# tour d'un rectangle en boucle ouverte via requêtes HTTP et commandes JSON
 
-import requests
+from http_ctrl import move_forward, rotate_90_L
 
 speed=0.2
-long_time=20.0
-short_time=10.0
+long_time=5
+short_time=3
+
 IP='172.19.147.110'
 
-def move_forward(url, speed,time):
-    command = json.dumps(
-        {"T": 1, "L": speed, "R": speed},
-        separators=(",", ":"),
-    )
-    response = requests.post(
-        url,
-        data={"command": f"base -c {command}"},
-        timeout=3,
-    )
-    response.raise_for_status()
-    print(response.text)
-    print(f"Avance pendant {time:g} seconde(s)...")
-    time.sleep(time)
-
-def rotate_90_L(url):
-    speed=0.2
-    time=7.0
-    command = json.dumps(
-        {"T": 1, "L": -speed, "R": speed},
-        separators=(",", ":"),
-    )
-    response = requests.post(
-        url,
-        data={"command": f"base -c {command}"},
-        timeout=3,
-    )
-    response.raise_for_status()
-    print(response.text)
-    print(f"Tourne pendant {time:g} seconde(s)...")
-    time.sleep(time)
-
 def main():
-
 
     url = f"http://{IP}:5000/send_command"
     try:
